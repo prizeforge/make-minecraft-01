@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyfall Isles — a voxel sandbox where gravity flips</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237fb2e5'/%3E%3Crect x='7' y='18' width='18' height='7' rx='2' fill='%2360a84a'/%3E%3Crect x='11' y='7' width='10' height='7' rx='2' fill='%23f5c542'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="hud-top">
+    <div class="panel" id="hud-left">
+      <div id="hud-hearts" aria-label="hearts">♥♥♥</div>
+      <div id="hud-shards">◆ 0/8 sunshards</div>
+    </div>
+    <div class="panel" id="hud-center">
+      <div id="flip-label">Gravity flips in 25s — press G to flip now</div>
+      <div id="flip-track"><div id="flip-bar"></div></div>
+    </div>
+    <div class="panel" id="hud-right">
+      <div id="hud-time">0:00</div>
+      <div id="hud-goal">Collect 8 sunshards</div>
+    </div>
+  </div>
+  <div id="crosshair">+</div>
+  <div id="toast" class="hidden"></div>
+  <div id="hotbar"></div>
+  <div id="hint">WASD move · Space jump · Mouse look · Click break · Right-click place · G flip gravity · R restart</div>
+</div>
+
+<div id="overlay-title" class="overlay">
+  <div class="card">
+    <div class="eyebrow">A voxel sandbox with a twist</div>
+    <h1>SKYFALL<br>ISLES</h1>
+    <p class="tagline">Two islands share one sky. Gravity flips every 25 seconds —
+      and when it does, you fall <b>up</b> onto the upside-down isle hanging above you.</p>
+    <div class="rules">
+      <div><span class="rule-ico">◆</span> Mine <b>8 sunshards</b> — 4 on the Sun Isle, 4 under the Gloom Isle</div>
+      <div><span class="rule-ico">↕</span> <b>G</b> flips gravity early. Build stairs, bridges and towers to reach them</div>
+      <div><span class="rule-ico">♥</span> Fall into the void 3 times and the run ends</div>
+    </div>
+    <button id="btn-play" class="big-btn">▶ &nbsp;Play — click to start</button>
+    <p class="controls">WASD move · Space jump · Mouse look · Left-click mine · Right-click place · 1–8 blocks · Shift sprint · R restart</p>
+  </div>
+</div>
+
+<div id="overlay-pause" class="overlay hidden">
+  <div class="card small">
+    <h2>Paused</h2>
+    <p>The isles wait for you.</p>
+    <button id="btn-resume" class="big-btn">Resume</button>
+    <button id="btn-restart" class="ghost-btn">Restart run</button>
+  </div>
+</div>
+
+<div id="overlay-win" class="overlay hidden">
+  <div class="card small">
+    <div class="eyebrow">◆ All sunshards found ◆</div>
+    <h2>THE ISLES ARE YOURS!</h2>
+    <p id="win-stats"></p>
+    <p>You mined, built and fell upward — and the sky gave in.</p>
+    <button id="btn-again" class="big-btn">Play again</button>
+    <button id="btn-title" class="ghost-btn">Title screen</button>
+  </div>
+</div>
+
+<div id="overlay-over" class="overlay hidden">
+  <div class="card small">
+    <div class="eyebrow">The sky kept you</div>
+    <h2>LOST TO THE VOID</h2>
+    <p id="over-stats"></p>
+    <p>Three falls is all the sky allows. The shards are still up there.</p>
+    <button id="btn-again-over" class="big-btn">Try again</button>
+    <button id="btn-title-over" class="ghost-btn">Title screen</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
